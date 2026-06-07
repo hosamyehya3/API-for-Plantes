@@ -19,6 +19,7 @@ const headPlanet = document.getElementById("planet-detail-image");
 const groupPlantes = document.querySelectorAll(".planet-card");
 const planetDetailName = document.getElementById("planet-detail-name");
 const detailOfPlantes = document.getElementById("planet-detail-description");
+const launch = document.getElementById("featured-launch");
  let eTarget = [];
 
 buttonTwo.addEventListener("click", function () {
@@ -70,7 +71,6 @@ getmainImg();
 
 function displayMainImg() {
   var newSrc = headImg.getAttribute("src");
-  console.log(newSrc);
   newSrc = headImg.setAttribute("src", `${mainimage.url}`);
   textImg.innerHTML = `Astronomy Picture of the Day - ${mainimage.date}`;
   info.innerHTML = `${mainimage.title}`;
@@ -95,6 +95,7 @@ function getrespons() {
 
       //display
       displaySectionTwo(resp.results);
+      getimgLaunch(resp.results);
       resolved();
     });
     xhr.addEventListener("error", function () {
@@ -105,11 +106,139 @@ function getrespons() {
 }
 
 getrespons();
+function getimgLaunch(res){
+ for (let i = 0; i < res.length; i++) {
+  const imageId = 1338;
+  let imgSrc = '';
 
-function displaySectionTwo(sectionTwoArr) {
+  if (res[i].image.id === imageId) {
+    imgSrc = res[i].image.image_url;
+    console.log(imgSrc);
+     launch.innerHTML=`
+ <div
+            class="relative bg-slate-800/30 border border-slate-700 rounded-3xl overflow-hidden group hover:border-blue-500/50 transition-all">
+            <div
+              class="absolute inset-0 bg-linear-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity">
+            </div>
+            <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-6 p-8">
+              <div class="flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-4">
+                    <span
+                      class="px-4 py-1.5 bg-blue-500/20 text-blue-400 rounded-full text-sm font-semibold flex items-center gap-2">
+                      <i class="fas fa-star"></i>
+                      Featured Launch
+                    </span>
+                    <span class="px-4 py-1.5 bg-green-500/20 text-green-400 rounded-full text-sm font-semibold">
+                      Go
+                    </span>
+                  </div>
+                  <h3 class="text-3xl font-bold mb-3 leading-tight">
+                    ${res[i].name}
+                  </h3>
+                  <div class="flex flex-col xl:flex-row xl:items-center gap-4 mb-6 text-slate-400">
+                    <div class="flex items-center gap-2">
+                      <i class="fas fa-building"></i>
+                      <span>${res[i].launch_service_provider.name}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <i class="fas fa-rocket"></i>
+                      <span>${res[i].rocket.configuration.name}</span>
+                    </div>
+                  </div>
+                  <div
+                    class="inline-flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-xl mb-6">
+                    <i class="fas fa-clock text-2xl text-blue-400"></i>
+                    <div>
+                      <p class="text-2xl font-bold text-blue-400">2</p>
+                      <p class="text-xs text-slate-400">Days Until Launch</p>
+                    </div>
+                  </div>
+                  <div class="grid xl:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-slate-900/50 rounded-xl p-4">
+                      <p class="text-xs text-slate-400 mb-1 flex items-center gap-2">
+                        <i class="fas fa-calendar"></i>
+                        Launch Date
+                      </p>
+                      <p class="font-semibold">March 14, 2024</p>
+                    </div>
+                    <div class="bg-slate-900/50 rounded-xl p-4">
+                      <p class="text-xs text-slate-400 mb-1 flex items-center gap-2">
+                        <i class="fas fa-clock"></i>
+                        Launch Time
+                      </p>
+                      <p class="font-semibold">12:00 PM UTC</p>
+                    </div>
+                    <div class="bg-slate-900/50 rounded-xl p-4">
+                      <p class="text-xs text-slate-400 mb-1 flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Location
+                      </p>
+                      <p class="font-semibold text-sm">${res[i].pad.location.name}</p>
+                    </div>
+                    <div class="bg-slate-900/50 rounded-xl p-4">
+                      <p class="text-xs text-slate-400 mb-1 flex items-center gap-2">
+                        <i class="fas fa-globe"></i>
+                        Country
+                      </p>
+                      <p class="font-semibold">USA</p>
+                    </div>
+                  </div>
+                  <p class="text-slate-300 leading-relaxed mb-6">
+                   ${res[i].mission.description}
+                  </p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-3">
+                  <button
+                    class="flex-1 self-start md:self-center px-6 py-3 bg-blue-500 rounded-xl hover:bg-blue-600 transition-colors font-semibold flex items-center justify-center gap-2">
+                    <i class="fas fa-info-circle"></i>
+                    View Full Details
+                  </button>
+                  <div class="icons self-end md:self-center">
+                    <button class="px-4 py-3 bg-slate-700 rounded-xl hover:bg-slate-600 transition-colors">
+
+                      <i class="far fa-heart"></i>
+                    </button>
+                    <button class="px-4 py-3 bg-slate-700 rounded-xl hover:bg-slate-600 transition-colors">
+                      <i class="fas fa-bell"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="relative h-full min-h-[400px] rounded-2xl overflow-hidden bg-slate-900/50">
+                  <img class="my-image" src="${imgSrc}" alt="imgpath">
+                  <!-- Placeholder image/icon since we can't load external images reliably without correct URLs -->
+                  <div class="flex items-center justify-center h-full min-h-[400px] bg-slate-800">
+
+                  
+                  </div>
+                  <div class="absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-transparent"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+
+` 
+  }
+  
+ }
+ 
+}
+
+
+ function displaySectionTwo(sectionTwoArr) {
  
   var box = "";
   for (let i = 0; i < sectionTwoArr.length; i++) {
+    if ( sectionTwoArr[i].image.image_url == null  ) {
+placeHolder.innerHTML=`
+ <img src="./img/placeholder.webp" alt="placeholder">
+`
+    }
     box += `
     <div
               class="bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group cursor-pointer"
@@ -117,7 +246,7 @@ function displaySectionTwo(sectionTwoArr) {
               <div
                 class="relative h-48 bg-slate-900/50 flex items-center justify-center"
               >
-                 <img id="placeHolder" class="img-section2" src="${'sectionTwoArr[i].image.image_url' || "./img/launch-placeholder.png"}" alt="img">
+                 <img id="placeHolder" class="img-section2" src="${sectionTwoArr[i].image.image_url}" alt="img">
                 <div class="absolute top-3 right-3">
                   <span
                     class="px-3 py-1 bg-green-500/90 text-white backdrop-blur-sm rounded-full text-xs font-semibold"
